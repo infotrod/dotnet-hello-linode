@@ -251,4 +251,4 @@ nginx принимает запросы снаружи и проксирует �
 - [x] `GET/POST http://YOUR_LINODE_IP/api/shoppinglists` работает
 - [ ] (опционально) `apt install sqlite3` для просмотра БД по SSH
 
-Дальше по ТЗ: деплой через GitHub Actions.
+Дальше: CI deploy key → [`03_01_ci-deploy-key.md`](03_01_ci-deploy-key.md), затем GitHub Actions.
