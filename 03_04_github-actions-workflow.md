@@ -49,13 +49,30 @@ curl -s http://YOUR_LINODE_IP/api/shoppinglists
 
 ## Типичные ошибки
 
-| Симптом                         | Что проверить                                                                                  |
-| ------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `Permission denied (publickey)` | secret = **private** key; pubkey на сервере в `authorized_keys`                                |
-| timeout / no route на :22       | firewall (полочка 3): SSH с Anywhere                                                           |
-| `curl` verify упал              | сервис не поднялся: `ssh … 'journalctl -u shopping-api -n 50'`                                 |
-| rsync удалил `shopping.db`      | не должно: `.db` нет в `publish/`; если случилось — смотри `--delete` и лишние файлы в publish |
+**`Permission denied (publickey)`**  
+secret = **private** key; pubkey на сервере в `authorized_keys`.
+
+**timeout / no route на :22**  
+firewall (полочка 3): SSH с Anywhere.
+
+**`kex_exchange_identification` / `Connection reset by peer` на :22**  
+Часто перегруз `sshd` от интернет-брутфорса (`MaxStartups`).  
+Сначала **Re-run** workflow. Смягчает: `PasswordAuthentication no` (см. `01_сервер.md` §7), позже fail2ban.
+
+**`curl` verify упал**  
+Сервис не поднялся: `ssh … 'journalctl -u shopping-api -n 50'`.
+
+**rsync затирает `shopping.db`**  
+Ожидаемо при `--delete`: `.db` нет в `publish/`, файл на сервере удаляется.  
+Для учебного деплоя ок (видно, что выкатилось).  
+Иначе — `--exclude '*.db*'` или БД вне `/var/www/shopping-api`.
+
+## Прогон
+
+- Первый run после добавления workflow мог упасть на rsync (`Connection reset`) под шумом сканеров.
+- **Re-run** того же workflow — успех: publish → rsync → restart → verify.
+- После отключения парольного SSH боты всё ещё стучатся, но паролем уже не войдут.
 
 ## Следующая полочка
 
-Прогон pipeline + фиксация результата в доке (полочка 5/6).
+По желанию: fail2ban / отдельный user `deploy` / БД вне каталога деплоя.
