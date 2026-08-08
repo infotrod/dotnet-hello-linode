@@ -1,0 +1,19 @@
+## .NET
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+## SQLite
+*.db
+*.db-shm
+*.db-wal
+
+## OS / IDE
+.DS_Store
+.idea/
+*.swp

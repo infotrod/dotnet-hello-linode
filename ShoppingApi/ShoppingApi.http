@@ -1,0 +1,30 @@
+@ShoppingApi_HostAddress = http://localhost:5080
+
+### Get all shopping lists
+GET {{ShoppingApi_HostAddress}}/api/shoppinglists
+Accept: application/json
+
+### Get shopping list by id
+GET {{ShoppingApi_HostAddress}}/api/shoppinglists/1
+Accept: application/json
+
+### Create shopping list
+POST {{ShoppingApi_HostAddress}}/api/shoppinglists
+Content-Type: application/json
+
+{
+  "name": "Weekly groceries",
+  "items": ["milk", "bread", "eggs"]
+}
+
+### Update shopping list
+PUT {{ShoppingApi_HostAddress}}/api/shoppinglists/1
+Content-Type: application/json
+
+{
+  "name": "Weekly groceries",
+  "items": ["milk", "bread", "eggs", "cheese"]
+}
+
+### Delete shopping list
+DELETE {{ShoppingApi_HostAddress}}/api/shoppinglists/1
